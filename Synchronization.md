@@ -2,7 +2,7 @@ No synchronization is usually required.
 
 Each blocking wait function runs in its own thread, so if more than one is waiting they should not access the same data without synchronization.  Usually, data does not need to be shared between blocking wait functions.  ( Let me know if you have a use case that seems to need synchronization )
 
-All the event handlers run in sequence in the same thread, so there are no synchronization worries.
+All the event handlers run in sequence in the same thread that called cAwait::run(), so there are no synchronization worries between the jobs.  However the thread that called cAwait::run() blocks.
 
 ## Long duration event handlers
 
